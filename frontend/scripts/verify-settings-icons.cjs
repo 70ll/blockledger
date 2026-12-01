@@ -1,0 +1,6 @@
+const {chromium}=require('@playwright/test');const path=require('node:path');const assert=require('node:assert/strict');
+(async()=>{const b=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});const p=await b.newPage({viewport:{width:1366,height:768}});await p.addInitScript(()=>sessionStorage.setItem('blockledger_access_token','visual-fixture'));await p.route('**/api/**',r=>r.fulfill({json:r.request().url().endsWith('/auth/me')?{id:1,username:'Steve'}:[]}));await p.goto('http://127.0.0.1:5173/settings');await p.getByRole('switch',{name:'背景音乐'}).waitFor();await p.waitForTimeout(400);
+assert.ok(await p.locator('.setting-spread img').evaluateAll(imgs=>imgs.every(i=>i.complete&&i.naturalWidth>0)));
+await p.screenshot({path:path.resolve(__dirname,'../../docs/visual-evidence/settings-icons-refined.png')});
+const sw=p.getByRole('switch',{name:'背景音乐'});const before=await sw.getAttribute('aria-checked');await sw.click();assert.notEqual(await sw.getAttribute('aria-checked'),before);
+await p.getByRole('button',{name:'查看',exact:true}).click();await p.getByRole('dialog').waitFor();await p.getByRole('button',{name:'关闭关于窗口'}).click();console.log('PASS: all settings icons loaded, toggle and about dialog work');await b.close();})().catch(e=>{console.error(e);process.exit(1)});

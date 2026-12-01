@@ -1,0 +1,26 @@
+.env
+**/.env
+**/.venv/
+**/__pycache__/
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/node_modules/
+**/dist/
+**/coverage/
+**/playwright-report/
+**/test-results/
+frontend/src/assets/minecraft/textures/
+frontend/ui-assets/minecraft/
+*.py[cod]
+.DS_Store
+Thumbs.db
+# 课程报告产出：PDF / Word / PPT 不入库
+report/*.pdf
+report/*.docx
+report/*.pptx
+report/*.ppt
+
+# 本地临时目录
+.tmp/
+.dsh-office-*/
