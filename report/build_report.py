@@ -351,7 +351,7 @@ info_rows_2 = [
     ("项目主要功能", "账号与分类管理、本月账目增删改查、月预算、月汇总、往期账单书架、存钱罐存取与储蓄目标、年度/月度统计图表、19 项成就、设置页"),
     ("主要技术", "Python 3 + FastAPI + SQLAlchemy + MySQL 8.4 + Alembic + pytest；前端 Vue 3 + TypeScript + Vite + Pinia + Vue Router + ECharts（HTML/CSS 实现书页与像素控件）；Vitest + Playwright"),
     ("运行方式", "前后端分离：后端 `uvicorn app.main:app --port 8000`，前端 `npm run dev`（Vite 代理 `/api` 到后端）；数据库用本地 MySQL 8.4，执行 `alembic upgrade head` 建表"),
-    ("代码仓库", "待定（目前为本地开发目录，提交前会整理为 Git 仓库并附链接）"),
+    ("代码仓库", "https://github.com/70ll/blockledger（公开仓库，main 分支）"),
 ]
 table(["项目", "内容"], info_rows_2, widths=[3.2, 12.2])
 
@@ -793,10 +793,11 @@ body(
 
 heading("附录 D　参考资料与 AI 使用说明")
 body("1. 课程指定任务与课堂讲义：Python 基础语法、容器、函数与模块、文件与异常、面向对象、测试基础。", indent=False)
-body("2. 项目内文档：`docs/api-contract.md`、`docs/ui-spec.md`、`docs/test-plan.md`、`docs/history-qa.md`、`docs/savings-qa.md`、`docs/statistics-qa.md`、`docs/achievements-qa.md`、`AGENTS.md`。", indent=False)
-body("3. 开源项目与官方文档：FastAPI、SQLAlchemy、Alembic、Vue 3、Vite、Pinia、Vue Router、ECharts、Playwright、pytest、python-docx。", indent=False)
-body("4. AI 工具：Codex（主力实现与命令执行，配置了素材/QA/视觉/测试/前端/后端等分工智能体）、DeepSeek Harness（辅助实现、测试与多视口截图核对，采用主智能体 + 子代理/团队成员的协作方式）、GPT（提示词打磨与文案润色）。", indent=False)
-body("5. 技能/工作流参考：anthropics/skills 仓库中的通用技能组织方式（用于把“实现 → 构建 → 测试 → 截图 → 验收”串成流程）。", indent=False)
+body("2. 项目代码仓库：https://github.com/70ll/blockledger（公开仓库，main 分支，含前端、后端、迁移与测试）。", indent=False)
+body("3. 项目内文档：`docs/api-contract.md`、`docs/ui-spec.md`、`docs/test-plan.md`、`docs/history-qa.md`、`docs/savings-qa.md`、`docs/statistics-qa.md`、`docs/achievements-qa.md`、`AGENTS.md`。", indent=False)
+body("4. 开源项目与官方文档：FastAPI、SQLAlchemy、Alembic、Vue 3、Vite、Pinia、Vue Router、ECharts、Playwright、pytest、python-docx。", indent=False)
+body("5. AI 工具：Codex（主力实现与命令执行，配置了素材/QA/视觉/测试/前端/后端等分工智能体）、DeepSeek Harness（辅助实现、测试与多视口截图核对，采用主智能体 + 子代理/团队成员的协作方式）、GPT（提示词打磨与文案润色）。", indent=False)
+body("6. 技能/工作流参考：anthropics/skills 仓库中的通用技能组织方式（用于把“实现 → 构建 → 测试 → 截图 → 验收”串成流程）。", indent=False)
 body("说明：AI 生成的代码与样式在合入前均经过本人在浏览器中的实际运行、自动化测试和多视口截图核对；报告正文的分析、项目贡献与反思由本人撰写。", indent=False)
 
 # ---------- 保存 ----------
